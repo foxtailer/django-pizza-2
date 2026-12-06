@@ -1,0 +1,15 @@
+lynx mysite.html
+xxd -b mysite.html
+
+python -m http.server
+http -v 127.0.0.1:800
+
+python -m venv .venv
+pip list
+pip install django
+
+django-admin startproject <name> <folder>
+python manage.py startapp main
+python manage.py runserver
+
+
