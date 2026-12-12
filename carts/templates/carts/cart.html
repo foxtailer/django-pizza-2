@@ -1,0 +1,36 @@
+{% load static %}
+
+<div class="cart-contents">
+    <ul class="list-group">
+        {% for cart in carts %}
+            <li class="list-group-item">
+                <div class="row">
+                    <div class="cart-item__details">
+                        <strong>{{ cart.product.name }}</strong>
+                        <span>Размер: {{ cart.get_size_display }}</span>
+                        {% if cart.data.ingredients %}
+                            <span>Состав: {{ cart.data.ingredients|join:", " }}</span>
+                        {% endif %}
+                        <span>
+                            {{ cart.unit_price|floatformat:2 }} $ × {{ cart.quantity }}
+                            = {{ cart.product_price|floatformat:2 }} $
+                        </span>
+                        <form action="{% url "carts:cart_remove" cart.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="remove-from-cart" type="submit">
+                                <img src="{% static 'img/delete.svg' %}"
+                                    alt="Удалить {{ cart.product.name }}" width="16" height="16">
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="card-footer">
+        <p class="float-left">
+            Итого <strong>{{ carts.total_quantity }}</strong> товар(а) на сумму
+        </p>
+        <h4 class="float-left"><strong>{{ carts.total_price|floatformat:2 }} $</strong></h4>
+    </div>
+</div>
