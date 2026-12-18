@@ -3,6 +3,7 @@ import json
 from django.shortcuts import render
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.http import HttpResponse, JsonResponse
+from django.utils.translation import gettext as _
 
 from .models import Product
 from .forms import CategoryFilterForm
@@ -29,7 +30,7 @@ def main(request):
 
     context = {'products': products,
                'form': form,
-               'title': 'Gaeta Pizza'}
+               'title': _('Gaeta Pizza')}
 
     return render(request, 'main/product.html', context)
 
@@ -42,21 +43,21 @@ def product(request, product_slug):
 
 def news(request):
     context = {
-        'title': 'News'
+        'title': _('News')
     }
     return render(request, 'main/news.html', context)
 
 
 def about(request):
     context = {
-        'title': 'About'
+        'title': _('About')
     }
     return render(request, 'main/about.html', context)
 
 
 def contacts(request):
     context = {
-        'title': 'Contacts'
+        'title': _('Contacts')
     }
     return render(request, 'main/contacts.html', context)
 

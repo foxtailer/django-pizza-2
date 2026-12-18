@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Could not add item to cart."
+msgstr "Не удалось добавить товар в корзину."
+
+msgid "Could not connect to the server."
+msgstr "Не удалось подключиться к серверу."
+
+msgid "Could not update item quantity."
+msgstr "Не удалось изменить количество товара."
+
+msgid "Request failed."
+msgstr "Не удалось выполнить запрос."

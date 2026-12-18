@@ -3,6 +3,7 @@ from django.http import HttpResponseRedirect
 from django.contrib import auth, messages
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from .forms import UserLoginForm, UserRegisterForm, UserProfileForm
 
@@ -18,9 +19,9 @@ def login(request):
         if user:
             auth.login(request, user)
         else:
-            messages.error(request, "Invalid username or password.")
+            messages.error(request, _("Invalid username or password."))
     else:
-        messages.error(request, "Please correct the errors below.")
+        messages.error(request, _("Please correct the errors below."))
 
     next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
     # return redirect(request.META['HTTP_REFERER'])
@@ -39,7 +40,7 @@ def register(request):
         form = UserRegisterForm()
 
     context = {
-        'title': 'Register',
+        'title': _('Register'),
         'form': form,
     }
 
@@ -59,7 +60,7 @@ def profile(request):
         form = UserProfileForm(instance=request.user)
 
     context = {
-        'title': 'Profile',
+        'title': _('Profile'),
         'form': form,
     }
 

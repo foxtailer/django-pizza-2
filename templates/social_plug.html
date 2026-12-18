@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social</title>
+    <title>{% trans "Social media" %}</title>
 </head>
 <body>
-    <h3>Our social here!</h3>
+    <h3>{% trans "Find us on social media" %}</h3>
 </body>
 </html>

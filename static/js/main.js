@@ -14,11 +14,6 @@ function changeLocation(locationName) {
   document.getElementById('location-dropdown').classList.remove('show');
 }
 
-function changeLanguage(languageName) {
-  document.getElementById('lang-btn').innerHTML = languageName;
-  document.getElementById('lang-dropdown').classList.remove('show');
-}
-
 // Close the dropdown if the user clicks outside of it
 window.onclick = function(event) {
   if (!event.target.matches('.drop-btn')) {
@@ -267,7 +262,7 @@ function initRatings() {
         setRatingActiveWidth();
         rating.classList.remove('rating_sending');
       } else {
-        alert('Error');
+        alert(gettext('Request failed.'));
         rating.classList.remove('rating_sending');
       }
     }
@@ -297,6 +292,17 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 // Add products to the cart without reloading the page.
+function updateCartContents(result) {
+  document.querySelectorAll('.cart-contents').forEach(function(cartContents) {
+    cartContents.outerHTML = result.cart_html;
+  });
+
+  const totalPrice = document.querySelector('.amount-value');
+  if (totalPrice) {
+    totalPrice.textContent = result.total_price;
+  }
+}
+
 document.addEventListener('submit', async function(event) {
   const form = event.target.closest('form.button-container');
   if (!form) {
@@ -319,23 +325,65 @@ document.addEventListener('submit', async function(event) {
     });
     const result = await response.json();
     if (!response.ok) {
-      throw new Error(result.error || 'Не удалось добавить товар в корзину.');
+      throw new Error(result.error || gettext('Could not add item to cart.'));
     }
 
-    const cartContents = document.querySelector('.global-cart .cart-contents');
-    const totalPrice = document.querySelector('.amount-value');
-    if (cartContents) {
-      cartContents.outerHTML = result.cart_html;
-    }
-    if (totalPrice) {
-      totalPrice.textContent = result.total_price;
-    }
+    updateCartContents(result);
   } catch (error) {
-    alert(error.message || 'Не удалось связаться с сервером.');
+    alert(error.message || gettext('Could not connect to the server.'));
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
     }
+  }
+});
+
+document.addEventListener('click', async function(event) {
+  const button = event.target.closest('[data-quantity-change]');
+  if (!button) {
+    return;
+  }
+
+  const control = button.closest('.cart-quantity-control');
+  const input = control?.querySelector('input');
+  if (!control || !input || button.disabled) {
+    return;
+  }
+
+  const currentQuantity = Number.parseInt(input.value, 10);
+  const change = Number.parseInt(button.dataset.quantityChange, 10);
+  const quantity = currentQuantity + change;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+    return;
+  }
+
+  event.preventDefault();
+  const buttons = control.querySelectorAll('button');
+  buttons.forEach(function(cartButton) {
+    cartButton.disabled = true;
+  });
+
+  try {
+    const response = await fetch(control.dataset.changeUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-CSRFToken': csrfToken,
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      body: new URLSearchParams({ quantity: String(quantity) }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || gettext('Could not update item quantity.'));
+    }
+
+    updateCartContents(result);
+  } catch (error) {
+    alert(error.message || gettext('Could not connect to the server.'));
+    buttons.forEach(function(cartButton) {
+      cartButton.disabled = false;
+    });
   }
 });
 

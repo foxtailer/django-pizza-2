@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 
 <div class="cart-contents">
     <ul class="list-group">
@@ -7,30 +8,57 @@
                 <div class="row">
                     <div class="cart-item__details">
                         <strong>{{ cart.product.name }}</strong>
-                        <span>Размер: {{ cart.get_size_display }}</span>
+                        <span>{% trans "Size" %}: {% if cart.size == "S" %}{% trans "Small" %}{% elif cart.size == "M" %}{% trans "Medium" %}{% else %}{% trans "Large" %}{% endif %}</span>
                         {% if cart.data.ingredients %}
-                            <span>Состав: {{ cart.data.ingredients|join:", " }}</span>
+                            <span>{% trans "Ingredients" %}: {{ cart.data.ingredients|join:", " }}</span>
                         {% endif %}
                         <span>
                             {{ cart.unit_price|floatformat:2 }} $ × {{ cart.quantity }}
                             = {{ cart.product_price|floatformat:2 }} $
                         </span>
+                        <div class="cart-quantity-control"
+                            data-change-url="{% url 'carts:cart_change' cart.pk %}"
+                            aria-label="{% trans 'Product quantity' %}">
+                            <button type="button" data-quantity-change="-1"
+                                aria-label="{% trans 'Decrease quantity' %}"
+                                {% if cart.quantity <= 1 %}disabled{% endif %}>−</button>
+                            <input type="text" value="{{ cart.quantity }}" readonly
+                                aria-label="{% trans 'Quantity' %}">
+                            <button type="button" data-quantity-change="1"
+                                aria-label="{% trans 'Increase quantity' %}"
+                                {% if cart.quantity >= 100 %}disabled{% endif %}>+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item__aside">
+                        {% if cart.product.image %}
+                            <img class="cart-item__image"
+                                src="{{ cart.product.image.url }}"
+                                alt="{{ cart.product.name }}">
+                        {% endif %}
                         <form action="{% url "carts:cart_remove" cart.pk %}" method="post">
                             {% csrf_token %}
                             <button class="remove-from-cart" type="submit">
                                 <img src="{% static 'img/delete.svg' %}"
-                                    alt="Удалить {{ cart.product.name }}" width="16" height="16">
+                                    alt="{% trans 'Remove' %} {{ cart.product.name }}" width="24" height="24">
                             </button>
                         </form>
                     </div>
                 </div>
             </li>
+            <hr>
         {% endfor %}
     </ul>
     <div class="card-footer">
         <p class="float-left">
-            Итого <strong>{{ carts.total_quantity }}</strong> товар(а) на сумму
+            {% trans "Items" %}: <strong>{{ carts.total_quantity }}</strong>
         </p>
         <h4 class="float-left"><strong>{{ carts.total_price|floatformat:2 }} $</strong></h4>
     </div>
+    <form action="{% url 'carts:place_order' %}" method="post">
+        {% csrf_token %}
+        <button class="cart-checkout-button" type="submit"
+            {% if not carts %}disabled{% endif %}>
+            {% trans "Place order" %}
+        </button>
+    </form>
 </div>

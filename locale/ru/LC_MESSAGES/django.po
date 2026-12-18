@@ -1,0 +1,313 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "About"
+msgstr "О нас"
+
+msgid "About us"
+msgstr "О нас"
+
+msgid "Add to cart"
+msgstr "В корзину"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Back to menu"
+msgstr "Вернуться в меню"
+
+msgid "Birthday"
+msgstr "День рождения"
+
+msgid "Cart"
+msgstr "Корзина"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "City"
+msgstr "Город"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Contacts"
+msgstr "Контакты"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date of birth"
+msgstr "Дата рождения"
+
+msgid "Decrease quantity"
+msgstr "Уменьшить количество"
+
+msgid "Drinks"
+msgstr "Напитки"
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Fast delivery"
+msgstr "Быстрая доставка"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Find us on social media"
+msgstr "Найдите нас в социальных сетях"
+
+msgid "Free delivery"
+msgstr "Бесплатная доставка"
+
+msgid "Gaeta Pizza"
+msgstr "Пиццерия «Гаэта»"
+
+msgid "Hello!"
+msgstr "Здравствуйте!"
+
+msgid "High quality"
+msgstr "Высокое качество"
+
+msgid "Ingredients"
+msgstr "Ингредиенты"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "Invalid ingredient selection."
+msgstr "Некорректный выбор ингредиентов."
+
+msgid "Invalid product quantity."
+msgstr "Некорректное количество товара."
+
+msgid "Invalid product size."
+msgstr "Некорректный размер товара."
+
+msgid "Invalid quantity."
+msgstr "Некорректное количество."
+
+msgid "Invalid username or password."
+msgstr "Неверное имя пользователя или пароль."
+
+msgid "Kyoto"
+msgstr "Киото"
+
+msgid "Large"
+msgstr "Большой"
+
+msgid "Line total"
+msgstr "Сумма"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Monday — Sunday"
+msgstr "Понедельник — воскресенье"
+
+msgid "My orders"
+msgstr "Мои заказы"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "News"
+msgstr "Новости"
+
+msgid "Next"
+msgstr "Следующая"
+
+msgid "Opening hours"
+msgstr "Часы работы"
+
+msgid "Order"
+msgstr "Заказ"
+
+msgid "Order {{ number }}"
+msgstr "Заказ {{ number }}"
+
+msgid "Order #256 - September 9, 2023, 9:04 | Status:"
+msgstr "Заказ №256 — 9 сентября 2023 г., 9:04 | Статус:"
+
+msgid "Order placed"
+msgstr "Заказ оформлен"
+
+msgid "Organic food"
+msgstr "Натуральные продукты"
+
+msgid "Osaka"
+msgstr "Осака"
+
+msgid "Our services"
+msgstr "Наши услуги"
+
+msgid "Page {{ number }} of {{ total }}."
+msgstr "Страница {{ number }} из {{ total }}."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Personal discount"
+msgstr "Персональная скидка"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Phone number"
+msgstr "Номер телефона"
+
+msgid "Phone numbers"
+msgstr "Номера телефонов"
+
+msgid "Pizza"
+msgstr "Пицца"
+
+msgid "Place order"
+msgstr "Оформить заказ"
+
+msgid "Please correct the errors below."
+msgstr "Пожалуйста, исправьте ошибки ниже."
+
+msgid "Previous"
+msgstr "Предыдущая"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Processing"
+msgstr "Обрабатывается"
+
+msgid "Product"
+msgstr "Товар"
+
+msgid "Product quantity"
+msgstr "Количество товара"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Quantity"
+msgstr "Количество"
+
+msgid "Quantity must be between 1 and 100."
+msgstr "Количество должно быть от 1 до 100."
+
+msgid "Register"
+msgstr "Зарегистрироваться"
+
+msgid "Registration"
+msgstr "Регистрация"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Repeat password"
+msgstr "Повторите пароль"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Selected ingredients are not available for this product."
+msgstr "Выбранные ингредиенты недоступны для этого товара."
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Side dishes"
+msgstr "Закуски"
+
+msgid "Social media"
+msgstr "Социальные сети"
+
+msgid "Subscribe"
+msgstr "Подписаться"
+
+msgid "Subscribe for news and be the first to get limited access and a birthday surprise!"
+msgstr "Подпишитесь на новости, чтобы первыми получать доступ к специальным предложениям и сюрприз ко дню рождения!"
+
+msgid "Total"
+msgstr "Итого"
+
+msgid "Table and three chairs"
+msgstr "Стол и три стула"
+
+msgid "Total due"
+msgstr "Итого к оплате"
+
+msgid "Total items"
+msgstr "Всего товаров"
+
+msgid "Total price"
+msgstr "Общая стоимость"
+
+msgid "Tokyo"
+msgstr "Токио"
+
+msgid "Ukraine, Odesa"
+msgstr "Украина, Одесса"
+
+msgid "Unit price"
+msgstr "Цена за единицу"
+
+msgid "User account"
+msgstr "Учетная запись"
+
+msgid "User avatar"
+msgstr "Аватар пользователя"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "VK"
+msgstr "VK"
+
+msgid "Why choose us?"
+msgstr "Почему выбирают нас?"
+
+msgid "Your cart is empty."
+msgstr "Ваша корзина пуста."
+
+msgid "Your cart is now empty. You can start a new order."
+msgstr "Корзина очищена. Можно оформить новый заказ."
+
+msgid "10 Transportna Street"
+msgstr "ул. Транспортная, 10"
+
+msgid "24/7 Support"
+msgstr "Поддержка 24/7"
+
+msgid "There is no order to display."
+msgstr "Нет заказа для отображения."
+
+msgid "Increase quantity"
+msgstr "Увеличить количество"
+
+msgid "Items"
+msgstr "Товары"

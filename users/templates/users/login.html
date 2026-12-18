@@ -1,27 +1,29 @@
+{% load i18n %}
+
 <div class="login-registration">
     <button id="login_close" class="modal-close" type="button">
-      <span class="visually-hidden">Закрыть</span>
+      <span class="visually-hidden">{% trans "Close" %}</span>
     </button>
   
     <form action="{% url "users:login" %}" method="post">
       {% csrf_token %}
   
       <p class="login-registration__title">
-          Login
+          {% trans "Log in" %}
       </p>
   
       <div class="login-registration__row">
-        <label class="" for="username">Имя пользователя</label>
-        <input class="" type="text" name='username' id="username" placeholder="Name" required autofocus>
+        <label class="" for="username">{% trans "Username" %}</label>
+        <input class="" type="text" name='username' id="username" placeholder="{% trans 'Username' %}" required autofocus>
       </div>
       
       <div class="login-registration__row">
-        <label class="" for="password" >Пароль</label>
-        <input class="" type="password"  name="password" id="password" placeholder="Password" required>
+        <label class="" for="password" >{% trans "Password" %}</label>
+        <input class="" type="password"  name="password" id="password" placeholder="{% trans 'Password' %}" required>
       </div>
   
-    <button class="login-registration__btn" type="submit">Enter</button>
-      <a class="registration-link" href="{% url "users:register" %}">Registration</a>
+    <button class="login-registration__btn" type="submit">{% trans "Log in" %}</button>
+      <a class="registration-link" href="{% url "users:register" %}">{% trans "Register" %}</a>
     </form>
   </div>
   

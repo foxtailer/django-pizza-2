@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with number=order.number %}Order {{ number }}{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<section class="order-receipt">
+    <h1>{% trans "Order placed" %}</h1>
+    <pre class="order-receipt__text">{% trans "Order" %} #{{ order.number }}
+{% trans "Date" %}: {{ order.created_at }}
+----------------------------------------
+{% for item in order.items %}
+{{ item.name }}
+{% trans "Size" %}: {% if item.size_code == "S" %}{% trans "Small" %}{% elif item.size_code == "M" %}{% trans "Medium" %}{% else %}{% trans "Large" %}{% endif %}
+{% trans "Ingredients" %}: {{ item.ingredients|join:", "|default:"—" }}
+{% trans "Quantity" %}: {{ item.quantity }}
+{% trans "Unit price" %}: {{ item.unit_price }} $
+{% trans "Line total" %}: {{ item.total_price }} $
+----------------------------------------
+{% endfor %}{% trans "Total items" %}: {{ order.total_quantity }}
+{% trans "Total due" %}: {{ order.total_price }} $</pre>
+    <p>{% trans "Your cart is now empty. You can start a new order." %}</p>
+    <a href="{% url 'main:main' %}">{% trans "Back to menu" %}</a>
+</section>
+{% endblock %}

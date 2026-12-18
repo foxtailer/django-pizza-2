@@ -1,19 +1,18 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ title }}{% endblock %}
 
 {% block cart %}
 <div class="global-cart">
   <button class="cart-close" type="button">
-    <span class="visually-hidden">Закрыть</span>
+    <span class="visually-hidden">{% trans "Close" %}</span>
   </button>
 
   {% include "carts/cart.html" %}
-
-  <button class="" type="button">Order</button>
 </div>
 {% endblock  %}
 
 {% block content %}
-    <p>News.</p>
+    <p>{% trans "News" %}.</p>
 {% endblock  %}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load i18n %}
 
 {% block title %}{{ title }}{% endblock %}
 
@@ -10,18 +11,16 @@
 {% block cart %}
 <div class="global-cart">
   <button class="cart-close" type="button">
-    <span class="visually-hidden">Закрыть</span>
+    <span class="visually-hidden">{% trans "Close" %}</span>
   </button>
 
   {% include "carts/cart.html" %}
-
-  <button class="" type="button">Order</button>
 </div>
 {% endblock  %}
 
 {% block content %}
 <div class="about__inner">
-  <h1 class="about-title">About us</h1>
+  <h1 class="about-title">{% trans "About us" %}</h1>
 
   <div class="row">
     <div class="image">
@@ -29,7 +28,7 @@
     </div>
 
     <div class="content">
-      <h3>Why choose us?</h3>
+      <h3>{% trans "Why choose us?" %}</h3>
       <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis omnis cumque adipisci placeat
         voluptates repellendus culpa, ipsum eos dolorem, itaque repellat, porro sequi magnam ullam distinctio
         cum?
@@ -43,12 +42,12 @@
 </div>
 
 <div class="service">
-  <h1 class="service-title">Our services</h1>
+  <h1 class="service-title">{% trans "Our services" %}</h1>
 
   <div class="service__inner">
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/syrup.svg" alt="">
-      <h3>Organic food</h3>
+      <h3>{% trans "Organic food" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>
@@ -56,7 +55,7 @@
 
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/delivery-fast.svg" alt="">
-      <h3>Fast delivery</h3>
+      <h3>{% trans "Fast delivery" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>
@@ -64,7 +63,7 @@
 
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/quality.svg" alt="">
-      <h3>High quality</h3>
+      <h3>{% trans "High quality" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>
@@ -72,7 +71,7 @@
 
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/support.svg" alt="">
-      <h3>24 x 7 Support</h3>
+      <h3>{% trans "24/7 Support" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>
@@ -80,7 +79,7 @@
 
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/delivery-free.svg" alt="">
-      <h3>Free delivery</h3>
+      <h3>{% trans "Free delivery" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>
@@ -88,7 +87,7 @@
 
     <div class="service__box">
       <img src="{{ MEDIA_URL }}images/about-page/return.svg" alt="">
-      <h3>Personal discount</h3>
+      <h3>{% trans "Personal discount" %}</h3>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad aliquam laborum molestiae voluptatibus vel
         accusantium repudiandae deserunt nihil recusandae facere, at quas tenetur dolorem mollitia hic molestias
         architecto, minus illo.</p>

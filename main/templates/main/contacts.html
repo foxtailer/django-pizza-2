@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load i18n %}
 
 {% block title %}{{ title }}{% endblock %}
 
@@ -10,31 +11,29 @@
 {% block cart %}
 <div class="global-cart">
   <button class="cart-close" type="button">
-    <span class="visually-hidden">Закрыть</span>
+    <span class="visually-hidden">{% trans "Close" %}</span>
   </button>
 
   {% include "carts/cart.html" %}
-
-  <button class="" type="button">Order</button>
 </div>
 {% endblock  %}
 
 {% block content %}
 <div class="contacts-top">
-  <h1 class="contacts__title">Контакты</h1>
+  <h1 class="contacts__title">{% trans "Contacts" %}</h1>
 
   <div class="select-box">
     <div class="select-option">
-      <input type="text" placeholder="Osaka" id="soValue" readonly>
+      <input type="text" placeholder="{% trans 'Osaka' %}" id="soValue" readonly>
     </div>
     <div class="content">
       <div class="search">
-        <input type="text" id="optionSearch" placeholder="City">
+        <input type="text" id="optionSearch" placeholder="{% trans 'City' %}">
       </div>
       <ul class="options">
-        <li>Osaka</li>
-        <li>Kioto</li>
-        <li>Tokio</li>
+        <li>{% trans "Osaka" %}</li>
+        <li>{% trans "Kyoto" %}</li>
+        <li>{% trans "Tokyo" %}</li>
       </ul>
     </div>
   </div>
@@ -48,14 +47,14 @@
 
     <ul class="contacts__list">
       <li class="contacts__item">
-        <p class="contacts__item-title">Адрес:</p>
-        <p class="contacts__item-text">Украина, Одесса,<br>
-          ул. Транспортная, 10 <br>
+        <p class="contacts__item-title">{% trans "Address" %}:</p>
+        <p class="contacts__item-text">{% trans "Ukraine, Odesa" %},<br>
+          {% trans "10 Transportna Street" %}<br>
           65039</p>
       </li>
 
       <li class="contacts__item">
-        <p class="contacts__item-title">Телефоны:</p>
+        <p class="contacts__item-title">{% trans "Phone numbers" %}:</p>
         <p class="contacts__item-text">
           <a class="contacts__phone" href="tel:+380986467960">+38 (098) 777 79 60</a>
           <a class="contacts__phone" href="tel:+380986467960">+38 (098) 777 79 60</a>
@@ -64,13 +63,13 @@
       </li>
 
       <li class="contacts__item">
-        <p class="contacts__item-title">Почта:</p>
+        <p class="contacts__item-title">{% trans "Email" %}:</p>
         <a class="contacts__item-text" href="mailto:info@odessa.kinolog.com.ua">info@odessa.kinolog.com.ua</a>
       </li>
 
       <li class="contacts__item">
-        <p class="contacts__item-title">время работы:</p>
-        <p class="contacts__item-text">Понедельник — Воскресенье <br> 10:00 — 18:00</p>
+        <p class="contacts__item-title">{% trans "Opening hours" %}:</p>
+        <p class="contacts__item-text">{% trans "Monday — Sunday" %}<br> 10:00 — 18:00</p>
       </li>
     </ul>
   </div>
@@ -89,18 +88,17 @@
     <img src="{{ MEDIA_URL }}images/contacts-page/cont-form.jpg" alt="">
   </div>
   <div class="subscribe__contact-form">
-      <h3>Hello!</h3>
-      <p class="subscribe__imfo">Subscribe for news and be the first who take a <strong>limited access</strong>.
-        and get a surprise for <strong>your burthday</strong>!</p>
+      <h3>{% trans "Hello!" %}</h3>
+      <p class="subscribe__imfo">{% trans "Subscribe for news and be the first to get limited access and a birthday surprise!" %}</p>
       <form action="" method="post" class="">
-        <input type="text" name="name" placeholder="Name">
-        <input type="email" name="email" placeholder="Email">
-        <input type="tel" name="phone" placeholder="Phone">
-        <label>Birthday:
+        <input type="text" name="name" placeholder="{% trans 'Name' %}">
+        <input type="email" name="email" placeholder="{% trans 'Email' %}">
+        <input type="tel" name="phone" placeholder="{% trans 'Phone' %}">
+        <label>{% trans "Birthday" %}:
           <input type="date" name="birthday">
         </label>
 
-        <button type="submit" data-action="submit">Invia</button>
+        <button type="submit" data-action="submit">{% trans "Subscribe" %}</button>
       </form>
   </div>
 </div>
