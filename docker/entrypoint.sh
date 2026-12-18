@@ -9,14 +9,15 @@ chown app:app "$SQLITE_DIR"
 gosu app:app python manage.py migrate --noinput
 gosu app:app python manage.py shell -c "
 from django.core.management import call_command
-from main.models import Categories
-if not Categories.objects.exists():
-    call_command(
-        'loaddata',
-        'fixtures/categories.json',
-        'fixtures/ingredients.json',
-        'fixtures/products.json',
-    )
+from main.models import Categories, Ingredient, Product
+
+for model, fixture in (
+    (Categories, 'fixtures/categories.json'),
+    (Ingredient, 'fixtures/ingredients.json'),
+    (Product, 'fixtures/products.json'),
+):
+    if not model.objects.exists():
+        call_command('loaddata', fixture)
 "
 
 exec gosu app:app gunicorn \

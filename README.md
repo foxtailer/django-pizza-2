@@ -51,7 +51,7 @@ It also publishes a commit-specific `sha-...` image tag. To use the image with R
 4. Add these environment variables to the Render service:
    - `DJANGO_SECRET_KEY`: a new, private Django secret key.
    - `DJANGO_DEBUG`: `False`.
-5. No database URL, Render Shell, or persistent disk is needed. The container automatically runs migrations and loads the catalog fixtures when its SQLite database has no categories.
+5. No database URL, Render Shell, or persistent disk is needed. The container automatically runs migrations and loads each catalog fixture when its corresponding SQLite table is empty.
 6. After creating the service, open **Settings → Deploy Hook** in Render. Add its URL to the GitHub repository as **Settings → Secrets and variables → Actions → New repository secret**, named `RENDER_DEPLOY_HOOK_URL`. Future successful pushes to `main` will publish the image and trigger a Render deployment.
 
 The image's startup command binds Gunicorn to Render's `PORT`. The app uses `RENDER_EXTERNAL_HOSTNAME` for allowed hosts and HTTPS CSRF checks. GitHub Actions tests against SQLite; the GitHub-provided `GITHUB_TOKEN` publishes the image, so you do not need to add a separate GitHub token secret.
@@ -68,3 +68,6 @@ docker run --rm -p 8000:8000 \
   -e DJANGO_SECRET_KEY=local-development-secret \
   django-pizza
 ```
+---
+### Check it out: [>>>](https://django-pizza-2.onrender.com)
+---
