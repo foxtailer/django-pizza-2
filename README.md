@@ -68,6 +68,3 @@ docker run --rm -p 8000:8000 \
   -e DJANGO_SECRET_KEY=local-development-secret \
   django-pizza
 ```
----
-### Check it out: [>>>](https://django-pizza-2.onrender.com)
----
