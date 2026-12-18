@@ -1,21 +1,27 @@
 #!/bin/sh
 set -eu
 
-MEDIA_ROOT="${MEDIA_ROOT:-/app/data/media}"
+SQLITE_PATH="${SQLITE_PATH:-/app/data/db.sqlite3}"
+SQLITE_DIR="$(dirname "$SQLITE_PATH")"
 
-mkdir -p "$MEDIA_ROOT"
-chown app:app "$MEDIA_ROOT"
-if [ -z "${DATABASE_URL:-}" ]; then
-    SQLITE_PATH="${SQLITE_PATH:-/app/data/db.sqlite3}"
-    SQLITE_DIR="$(dirname "$SQLITE_PATH")"
-    mkdir -p "$SQLITE_DIR"
-    chown app:app "$SQLITE_DIR"
-fi
-gosu app:app cp -rn /app/media-seed/. "$MEDIA_ROOT"/
+mkdir -p "$SQLITE_DIR"
+chown app:app "$SQLITE_DIR"
 gosu app:app python manage.py migrate --noinput
+gosu app:app python manage.py shell -c "
+from django.core.management import call_command
+from main.models import Categories
+if not Categories.objects.exists():
+    call_command(
+        'loaddata',
+        'fixtures/categories.json',
+        'fixtures/ingredients.json',
+        'fixtures/products.json',
+    )
+"
 
 exec gosu app:app gunicorn \
     --bind "0.0.0.0:${PORT:-8000}" \
+    --no-control-socket \
     --workers "${WEB_CONCURRENCY:-2}" \
     --access-logfile - \
     --error-logfile - \

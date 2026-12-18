@@ -51,22 +51,14 @@ It also publishes a commit-specific `sha-...` image tag. To use the image with R
 4. Add these environment variables to the Render service:
    - `DJANGO_SECRET_KEY`: a new, private Django secret key.
    - `DJANGO_DEBUG`: `False`.
-   - `DATABASE_URL`: the pooled connection string from your Neon dashboard. In Neon, open **Connect**, enable **Connection pooling**, and copy the connection string. It should use the pooled hostname (with `-pooler`) and SSL.
-5. No Render disk is required for the database: Django uses Neon PostgreSQL whenever `DATABASE_URL` is set. The container runs migrations on startup. Use a Neon database/branch dedicated to this app.
-6. If the Neon database is empty, load the initial catalog once by running these commands in the deployed service's shell:
+5. No database URL, Render Shell, or persistent disk is needed. The container automatically runs migrations and loads the catalog fixtures when its SQLite database has no categories.
+6. After creating the service, open **Settings → Deploy Hook** in Render. Add its URL to the GitHub repository as **Settings → Secrets and variables → Actions → New repository secret**, named `RENDER_DEPLOY_HOOK_URL`. Future successful pushes to `main` will publish the image and trigger a Render deployment.
 
-   ```bash
-   python manage.py loaddata fixtures/categories.json fixtures/ingredients.json fixtures/products.json
-   ```
+The image's startup command binds Gunicorn to Render's `PORT`. The app uses `RENDER_EXTERNAL_HOSTNAME` for allowed hosts and HTTPS CSRF checks. GitHub Actions tests against SQLite; the GitHub-provided `GITHUB_TOKEN` publishes the image, so you do not need to add a separate GitHub token secret.
 
-   Do not rerun fixtures after you start editing product data.
-7. After creating the service, open **Settings → Deploy Hook** in Render. Add its URL to the GitHub repository as **Settings → Secrets and variables → Actions → New repository secret**, named `RENDER_DEPLOY_HOOK_URL`. Future successful pushes to `main` will publish the image and trigger a Render deployment.
+The SQLite database is on Render's ephemeral filesystem. If Render replaces the instance or the service is redeployed, database changes can be lost; the startup process then creates a fresh database and automatically loads the fixtures again. This setup is suitable when resetting database edits is acceptable, but not for preserving registrations, orders, or admin changes.
 
-The image's startup command binds Gunicorn to Render's `PORT`. The app uses `RENDER_EXTERNAL_HOSTNAME` for allowed hosts and HTTPS CSRF checks. GitHub Actions tests against a temporary PostgreSQL database; the GitHub-provided `GITHUB_TOKEN` publishes the image, so you do not need to add a separate GitHub token secret. `DATABASE_URL` and `DJANGO_SECRET_KEY` belong in Render's environment settings, not GitHub Actions.
-
-Setting `DATABASE_URL` does not copy data from the local `db.sqlite3` into Neon. If you need to preserve data from SQLite, export and import it separately before switching production traffic. Do not load fixtures into a database that already contains this app's data.
-
-The product images already tracked in this repository are included in the Docker image. User-uploaded media (for example, images uploaded later through Django admin) is still stored on Render's temporary filesystem and will not persist across redeploys. Use an object-storage service for persistent uploads if you need to change images after deployment.
+Product images and other existing media files are included in the Docker image and served from there. Files uploaded after deployment are not persisted.
 
 ## Run locally
 ```bash

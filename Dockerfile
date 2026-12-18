@@ -3,8 +3,7 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DJANGO_DEBUG=False \
-    SQLITE_PATH=/app/data/db.sqlite3 \
-    MEDIA_ROOT=/app/data/media
+    SQLITE_PATH=/app/data/db.sqlite3
 
 WORKDIR /app
 
@@ -18,7 +17,6 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . ./
-COPY media /app/media-seed
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint
 RUN chmod 755 /usr/local/bin/entrypoint \
     && DJANGO_DEBUG=True \
